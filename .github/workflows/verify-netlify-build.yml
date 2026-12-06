@@ -1,0 +1,38 @@
+name: Verify Netlify Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  verify-build:
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: "--max-old-space-size=4096"
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+      NPM_FLAGS: "--legacy-peer-deps"
+      CI: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install $NPM_FLAGS
+
+      - name: Run Netlify build command
+        run: npm run vite:build
+
+      - name: Verify publish directory is non-empty
+        run: |
+          test -d dist
+          test -n "$(ls -A dist)"
+          ls -la dist
