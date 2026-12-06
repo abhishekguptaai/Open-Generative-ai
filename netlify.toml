@@ -3,9 +3,11 @@
   publish = "dist"
 
 [build.environment]
+  NODE_VERSION = "20"
   NODE_OPTIONS = "--max-old-space-size=4096"
   ELECTRON_SKIP_BINARY_DOWNLOAD = "1"
   NPM_FLAGS = "--legacy-peer-deps"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
   CI = "false"
 
 [[redirects]]
