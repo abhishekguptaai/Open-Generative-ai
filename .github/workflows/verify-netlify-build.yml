@@ -37,8 +37,19 @@ jobs:
           test -n "$(ls -A dist)"
           ls -la dist
 
+      - name: Setup Node.js 22 for Netlify CLI
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Deploy pre-built dist to Netlify production
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: npx --yes netlify-cli deploy --prod --dir=dist --site "$NETLIFY_SITE_ID"
+        run: |
+          rm -rf /tmp/netlify-deploy
+          mkdir -p /tmp/netlify-deploy
+          cp -r dist /tmp/netlify-deploy/dist
+          cp netlify.toml /tmp/netlify-deploy/netlify.toml
+          cd /tmp/netlify-deploy
+          npx --yes netlify-cli deploy --prod --dir=dist --site "$NETLIFY_SITE_ID"
