@@ -48,8 +48,9 @@ jobs:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
           rm -rf /tmp/netlify-deploy
-          mkdir -p /tmp/netlify-deploy
+          mkdir -p /tmp/netlify-deploy/.netlify
+          printf '{"siteId":"%s"}\n' "$NETLIFY_SITE_ID" > /tmp/netlify-deploy/.netlify/state.json
           cp -r dist /tmp/netlify-deploy/dist
           cp netlify.toml /tmp/netlify-deploy/netlify.toml
           cd /tmp/netlify-deploy
-          npx --yes netlify-cli deploy --prod --dir=dist --site "$NETLIFY_SITE_ID"
+          npx --yes netlify-cli deploy --prod --dir=dist --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
