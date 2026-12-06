@@ -53,4 +53,4 @@ jobs:
           cp -r dist /tmp/netlify-deploy/dist
           cp netlify.toml /tmp/netlify-deploy/netlify.toml
           cd /tmp/netlify-deploy
-          npx --yes netlify-cli deploy --prod --dir=dist --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
+          npx --yes netlify-cli@17.38.1 deploy --prod --dir=dist --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
